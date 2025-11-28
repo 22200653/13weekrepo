@@ -17,7 +17,8 @@
         </div>
 
         <div class="form-wrapper">
-            <form action="write_ok.jsp" method="post">
+            <!-- 파일 업로드를 위해 enctype 추가 -->
+            <form action="write_ok.jsp" method="post" enctype="multipart/form-data">
 
                 <div class="form-row">
                     <label>제목 *</label>
@@ -32,6 +33,11 @@
                 <div class="form-row">
                     <label>내용 *</label>
                     <textarea name="content" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <label>첨부파일</label>
+                    <input type="file" name="uploadFile">
                 </div>
 
                 <div class="form-actions">

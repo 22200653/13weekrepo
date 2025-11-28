@@ -1,16 +1,20 @@
-<%@ page contentType="text/html; charset=UTF-8" language="java" %>
-<%@ page import="board.BoardDAO, board.BoardVO" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="board.BoardDAO, board.BoardVO, board.FileUpload" %>
+
 <%
     request.setCharacterEncoding("UTF-8");
 
-    String title = request.getParameter("title");
-    String writer = request.getParameter("writer");
-    String content = request.getParameter("content");
+    BoardVO vo = null;
 
-    BoardVO vo = new BoardVO();
-    vo.setTitle(title);
-    vo.setWriter(writer);
-    vo.setContent(content);
+    try {
+        FileUpload fu = new FileUpload();
+        vo = fu.uploadForInsert(request);
+    } catch (Exception e) {
+        e.printStackTrace();
+        // 에러 메시지 브라우저에 출력 후 뒤로 가기
+        out.println("<script>alert('파일 업로드 중 오류가 발생했습니다.'); history.back();</script>");
+        return;   // 더 진행하지 않고 여기서 끝
+    }
 
     BoardDAO dao = new BoardDAO();
     dao.insertBoard(vo);

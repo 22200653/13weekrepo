@@ -222,3 +222,45 @@ textarea{ min-height:180px; resize:vertical; }
     text-align:center;
     padding: 20px 0;
 }
+/* =========================
+   View Page
+========================= */
+.view-wrapper{
+    padding: 18px 20px 20px;
+}
+.view-row{
+    margin-bottom: 14px;
+}
+.view-row.meta{
+    display:flex;
+    gap:16px;
+    font-size:13px;
+    color:var(--muted);
+}
+.view-label{
+    display:block;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:4px;
+}
+.view-value{
+    font-size:14px;
+}
+.view-content{
+    font-size:14px;
+    line-height:1.6;
+    border:1px solid var(--border-dark);
+    border-radius:10px;
+    padding:12px;
+    background:#f9fafb;
+}
+.view-actions{
+    margin-top:18px;
+    display:flex;
+    gap:8px;
+    justify-content:flex-end;
+}
+.sort-link{
+    font-size:13px;
+    font-weight:700;
+}

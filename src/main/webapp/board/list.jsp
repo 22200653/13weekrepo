@@ -3,14 +3,20 @@
 <%
     BoardDAO dao = new BoardDAO();
 
-    String type = request.getParameter("type");
-    String keyword = request.getParameter("keyword");
+    String type = request.getParameter("type");       // title / writer
+    String keyword = request.getParameter("keyword"); // 검색어
+    String sort = request.getParameter("sort");       // 정렬 기준 (title)
 
     List<BoardVO> posts;
 
     if (type != null && keyword != null && !keyword.trim().isEmpty()) {
+        // 검색이 우선
         posts = dao.searchBoards(type, keyword.trim());
+    } else if ("title".equals(sort)) {
+        // 제목 정렬
+        posts = dao.getBoardList("title");
     } else {
+        // 기본 목록
         posts = dao.getBoardList();
     }
 %>
@@ -39,6 +45,7 @@
                        value="<%= keyword != null ? keyword : "" %>">
 
                 <button class="btn btn-primary" type="submit">Search</button>
+                <a href="list.jsp" class="btn btn-outline">Reset</a>
                 <a href="write.jsp" class="btn btn-outline">Add</a>
             </form>
         </div>
@@ -48,7 +55,12 @@
                 <thead>
                 <tr>
                     <th class="center">no</th>
-                    <th>title</th>
+                    <th>
+                        <a href="list.jsp?sort=title" class="sort-link">
+                            title
+                            <% if ("title".equals(sort)) { %>▲<% } %>
+                        </a>
+                    </th>
                     <th class="center">writer</th>
                     <th class="center">hit</th>
                     <th class="center">created_date</th>
@@ -58,18 +70,20 @@
 
                 <tbody>
                 <%
-                    if (posts.size() == 0) {
+                    if (posts == null || posts.size() == 0) {
                 %>
-                <tr><td colspan="6" class="center" style="padding:20px;">검색 결과가 없습니다.</td></tr>
+                <tr><td colspan="6" class="center" style="padding:20px;">게시물이 없습니다.</td></tr>
                 <%
                 } else {
                     for (BoardVO p : posts) {
                 %>
                 <tr>
                     <td class="center"><%= p.getSeq() %></td>
-                    <td><a href="view.jsp?seq=<%=p.getSeq()%>"><%= p.getTitle() %></a></td>
+                    <td>
+                        <a href="view.jsp?seq=<%=p.getSeq()%>"><%= p.getTitle() %></a>
+                    </td>
                     <td class="center"><%= p.getWriter() %></td>
-                    <td class="center"><%= p.getCnt() %></td>
+                    <td class="center"><%= p.getHit() %></td>
                     <td class="center"><%= p.getRegdate() %></td>
                     <td class="center">
                         <a href="edit.jsp?seq=<%=p.getSeq()%>" class="btn btn-sm btn-outline">Edit</a>
